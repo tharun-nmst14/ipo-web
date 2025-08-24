@@ -1,0 +1,30 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>API Manager | Bluestock</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-[#F9FAFF] text-[#1E1E2D] min-h-screen flex">
+  <!-- Sidebar -->
+  {% include 'admin/sidebar.html' %}
+
+  <div class="flex-1 flex flex-col">
+    <header class="flex items-center justify-between px-8 py-4 border-b border-[#E6E9F7] bg-white">
+      <h1 class="text-lg font-semibold text-[#4F5BD5]">API Manager</h1>
+    </header>
+
+    <main class="flex-1 p-8 bg-white">
+      <div class="max-w-lg mx-auto bg-[#E6E9F7] rounded-lg p-8">
+        <h2 class="text-lg font-semibold mb-4">API Information</h2>
+        <p class="text-sm text-[#4F5BD5] mb-4">Here is your API Endpoint for IPO Data Access:</p>
+        <code class="block bg-white p-3 rounded-md text-sm border border-[#E6E9F7] mb-6">http://127.0.0.1:8000/api/ipo/</code>
+        <h3 class="text-sm font-semibold text-[#4F5BD5]">Authentication:</h3>
+        <p class="text-sm text-[#8F95B2]">🔑 Token-Based Authentication (JWT)</p>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

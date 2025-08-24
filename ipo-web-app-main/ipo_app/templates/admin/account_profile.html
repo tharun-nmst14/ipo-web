@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Account Profile | Bluestock</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-[#F9FAFF] text-[#1E1E2D] min-h-screen flex">
+
+  <!-- Sidebar -->
+  {% include 'admin/sidebar.html' %}
+
+  <div class="flex-1 flex flex-col">
+    <header class="flex items-center justify-between px-8 py-4 border-b border-[#E6E9F7] bg-white">
+      <h1 class="text-lg font-semibold text-[#4F5BD5]">Account Profile</h1>
+    </header>
+
+    <main class="flex-1 p-8 bg-white">
+      <div class="max-w-lg mx-auto bg-[#E6E9F7] rounded-lg p-8">
+        <div class="flex items-center space-x-4 mb-6">
+          <div class="w-16 h-16 rounded-full bg-[#4F5BD5] flex items-center justify-center text-white text-lg font-bold">
+            {{ user.username|slice:":1" }}
+          </div>
+          <div>
+            <h2 class="text-lg font-semibold">{{ user.username }}</h2>
+            <p class="text-sm text-[#8F95B2]">{{ user.email }}</p>
+            <span class="inline-block mt-1 text-xs bg-[#D7DBF7] text-[#4F5BD5] px-3 py-1 rounded-full">Role: Admin</span>
+          </div>
+        </div>
+
+        <div class="mt-4 text-sm text-[#4F5BD5] space-y-2">
+          <p><i class="fas fa-envelope mr-2"></i>Email: {{ user.email }}</p>
+          <p><i class="fas fa-user mr-2"></i>Username: {{ user.username }}</p>
+          <p><i class="fas fa-phone mr-2"></i>Phone: {{ user.profile.phone_number }}</p>
+          <p><i class="fas fa-user-shield mr-2"></i>Role: {{ user.profile.role }}</p>
+          <p><i class="fas fa-calendar-alt mr-2"></i>Joined: {{ user.date_joined|date:"Y-m-d" }}</p>
+          
+        </div>
+      </div>
+    </main>
+  </div>
+
+</body>
+</html>

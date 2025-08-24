@@ -1,0 +1,41 @@
+<div id="sidebar" class="hidden md:flex bg-[#F0F2F7] w-56 flex-col px-6 py-8 select-none h-screen">
+    <div class="flex items-center space-x-2 mb-10">
+        <div class="w-8 h-8 rounded-full bg-[#4F5BD5] flex items-center justify-center text-white font-semibold text-sm">BF</div>
+        <span class="text-[#4F5BD5] font-semibold text-sm leading-5">Bluestock Fintech</span>
+    </div>
+    <nav class="flex flex-col space-y-2 text-xs font-semibold text-[#8F95B2]">
+        <a href="{% url 'admin-dashboard' %}" class="flex items-center space-x-2 px-3 py-2 rounded-md hover:bg-[#D7DBF7] hover:text-[#4F5BD5]">
+            <i class="fas fa-columns text-sm"></i><span>Dashboard</span>
+        </a>
+        <a href="{% url 'ipo-table' %}" class="flex items-center space-x-2 px-3 py-2 rounded-md hover:bg-[#D7DBF7] hover:text-[#4F5BD5]">
+            <i class="fas fa-file-alt text-sm"></i><span>Manage IPO</span>
+        </a>
+        <a href="#" class="flex items-center space-x-2 px-3 py-2 rounded-md hover:bg-[#D7DBF7] hover:text-[#4F5BD5]">
+            <i class="fas fa-file-signature text-sm"></i><span>IPO Subscription</span>
+        </a>
+        <a href="#" class="flex items-center space-x-2 px-3 py-2 rounded-md hover:bg-[#D7DBF7] hover:text-[#4F5BD5]">
+            <i class="fas fa-file-invoice text-sm"></i><span>IPO Allotment</span>
+        </a>
+        <div class="mt-8 mb-2 text-xs font-semibold text-[#8F95B2] uppercase tracking-wider">Others</div>
+        <a href="{% url 'settings' %}" class="flex items-center space-x-2 px-3 py-2 rounded-md hover:bg-[#D7DBF7] hover:text-[#4F5BD5]">
+            <i class="fas fa-cog text-sm"></i><span>Settings</span>
+        </a>
+        <a href="{% url 'api-manager' %}" class="flex items-center space-x-2 px-3 py-2 rounded-md hover:bg-[#D7DBF7] hover:text-[#4F5BD5]">
+            <i class="fas fa-network-wired text-sm"></i><span>API Manager</span>
+        </a>
+        <a href="{% url 'account-profile' %}" class="flex items-center space-x-2 px-3 py-2 rounded-md hover:bg-[#D7DBF7] hover:text-[#4F5BD5]">
+            <i class="fas fa-user text-sm"></i><span>Accounts</span>
+        </a>
+        <a href="{% url 'help' %}" class="flex items-center space-x-2 px-3 py-2 rounded-md hover:bg-[#D7DBF7] hover:text-[#4F5BD5]">
+            <i class="fas fa-question-circle text-sm"></i><span>Help</span>
+        </a>
+
+        <form method="post" action="{% url 'logout' %}" class="mt-4">
+            {% csrf_token %}
+            <button type="submit" class="flex items-center space-x-2 px-3 py-2 rounded-md text-red-600 hover:bg-[#FEE2E2]">
+                <i class="fas fa-sign-out-alt text-sm"></i>
+                <span>Logout</span>
+            </button>
+        </form>
+    </nav>
+</div>

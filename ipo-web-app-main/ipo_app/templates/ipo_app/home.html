@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Bluestock IPO</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-[#F9FAFB] text-[#111827]">
+
+    <!-- Header -->
+    <header class="flex items-center justify-between px-6 md:px-12 py-4 bg-white shadow-sm sticky top-0 z-30">
+        <div class="flex items-center space-x-2">
+            <img src="/static/images/bluestock-logo.png" alt="Bluestock Logo" class="h-8">
+        </div>
+        <nav class="hidden md:flex space-x-8 text-sm font-medium text-[#4B5563]">
+            <a href="#" class="hover:text-[#4F46E5]">PRODUCTS</a>
+            <a href="#" class="hover:text-[#4F46E5]">PRICING</a>
+            <a href="#" class="hover:text-[#4F46E5]">COMMUNITY</a>
+            <a href="#" class="hover:text-[#4F46E5]">MEDIA</a>
+            <a href="#" class="hover:text-[#4F46E5]">SUPPORT</a>
+        </nav>
+        <div class="hidden md:flex items-center space-x-4">
+            <a href="{% url 'login' %}" class="hover:text-[#4F46E5]">Sign In</a>
+            <a href="{% url 'register' %}" class="bg-[#4F46E5] text-white px-4 py-2 rounded hover:bg-[#4338CA]">Sign Up</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="px-10 mt-8">
+
+        <!-- IPO Intro -->
+        <section class="mb-10">
+            <h1 class="text-3xl font-bold mb-2">IPO</h1>
+            <p class="text-gray-600">Following is the list of companies for IPO as of today.</p>
+        </section>
+
+        <!-- Upcoming IPO -->
+        <section class="mb-12">
+            <div class="flex justify-between items-center mb-2">
+                <h2 class="text-2xl font-semibold">Upcoming IPO</h2>
+                <a href="{% url 'upcoming-ipos' %}" class="bg-blue-500 hover:bg-blue-600 text-white py-1.5 px-4 rounded text-sm">View All</a>
+            </div>
+            <p class="text-sm text-gray-500 mb-6">Companies that have filed for an IPO with SEBI. Few details might be disclosed later.</p>
+
+            <div class="flex gap-4 overflow-x-auto pb-4">
+                {% for ipo in upcoming_ipos %}
+                <div class="flex-shrink-0 bg-white rounded-lg shadow-md p-5 w-72">
+                
+                    <div class="flex items-center gap-3 mb-4">
+                        <img src="{{ ipo.logo.url }}" alt="{{ ipo.company_name }} Logo" class="h-12 w-28 object-contain">
+                        <h3 class="text-lg font-semibold">{{ ipo.company_name }}</h3>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-y-2 text-sm text-gray-800">
+                        <div>Price Band: </div>
+                        <div class="font-semibold">{{ ipo.price_band|default:"Not Issued" }}</div>
+                        <div>Open: </div>
+                        <div class="font-semibold">{{ ipo.open_date|default:"Not Issued" }}</div>
+                        <div>Close: </div>
+                        <div class="font-semibold">{{ ipo.close_date|default:"Not Issued" }}</div>
+                        <div>Issue Size:</div>
+                        <div class="font-semibold">{{ ipo.issue_size|default:"Not Issued" }}</div>
+                        <div>Issue Type:</div>
+                        <div class="font-semibold">{{ ipo.issue_type|default:"Not Issued" }}</div>
+                        <div>Listing Date:</div>
+                        <div class="font-semibold">{{ ipo.listing_date|default:"Not Issued" }}</div>
+                    </div>
+
+                    <div class="flex gap-3 mt-4">
+                        {% if ipo.rhp_pdf %}
+                        <a href="{{ ipo.rhp_pdf.url }}" class="border border-blue-600 text-blue-600 px-4 py-1 rounded text-xs" target="_blank" download>RHP</a>
+                        {% else %}
+                        <button class="border border-blue-600 text-blue-600 px-4 py-1 rounded text-xs opacity-50 cursor-not-allowed">RHP</button>
+                        {% endif %}
+
+                        {% if ipo.drhp_pdf %}
+                        <a href="{{ ipo.drhp_pdf.url }}" class="bg-red-500 text-white px-4 py-1 rounded text-xs" target="_blank" download>DRHP</a>
+                        {% else %}
+                        <button class="bg-red-500 text-white px-4 py-1 rounded text-xs opacity-50 cursor-not-allowed">DRHP</button>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="bg-white rounded-md shadow-md p-6 text-center mb-12">
+            <img src="/static/images/bluestock-logo.png" class="mx-auto h-9 mb-6">
+            <h3 class="text-xl font-semibold text-[#4F46E5] mb-2">Applying for this IPO?</h3>
+            <p class="text-sm text-gray-500 mb-4">Compare & invest in only the best IPOs by opening a Demat account. Get started today.</p>
+            <button class="bg-[#4F46E5] text-white px-6 py-2 rounded">Open Demat Account</button>
+        </section>
+
+        <!-- Ongoing IPO -->
+        <section class="mb-12">
+            <div class="flex justify-between items-center mb-2">
+                <h2 class="text-2xl font-semibold">Ongoing IPO</h2>
+                <a href="{% url 'ongoing-ipos' %}" class="bg-blue-500 hover:bg-blue-600 text-white py-1.5 px-4 rounded text-sm">View All</a>
+            </div>
+            <p class="text-sm text-gray-500 mb-6">Companies where IPO investment is started and will soon be listed for regular trading.</p>
+              <div class="flex gap-4 overflow-x-auto pb-4">
+                {% for ipo in ongoing_ipos %}
+                <div class="flex-shrink-0 bg-white rounded-lg shadow-md p-5 w-72">
+
+                    <div class="flex items-center gap-3 mb-4">
+                        <img src="{{ ipo.logo.url }}" alt="{{ ipo.company_name }} Logo" class="h-12 w-28 object-contain">
+                        <h3 class="text-lg font-semibold">{{ ipo.company_name }}</h3>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-y-2 text-sm text-gray-800">
+                        <div>Price Band: </div>
+                        <div class="font-semibold">{{ ipo.price_band|default:"Not Issued" }}</div>
+                        <div>Open: </div>
+                        <div class="font-semibold">{{ ipo.open_date|default:"Not Issued" }}</div>
+                        <div>Close: </div>
+                        <div class="font-semibold">{{ ipo.close_date|default:"Not Issued" }}</div>
+                        <div>Issue Size:</div>
+                        <div class="font-semibold">{{ ipo.issue_size|default:"Not Issued" }}</div>
+                        <div>Issue Type:</div>
+                        <div class="font-semibold">{{ ipo.issue_type|default:"Not Issued" }}</div>
+                        <div>Listing Date:</div>
+                        <div class="font-semibold">{{ ipo.listing_date|default:"Not Issued" }}</div>
+                    </div>
+
+                    <div class="flex gap-3 mt-4">
+                        {% if ipo.rhp_pdf %}
+                        <a href="{{ ipo.rhp_pdf.url }}" class="border border-blue-600 text-blue-600 px-4 py-1 rounded text-xs" target="_blank" download>RHP</a>
+                        {% else %}
+                        <button class="border border-blue-600 text-blue-600 px-4 py-1 rounded text-xs opacity-50 cursor-not-allowed">RHP</button>
+                        {% endif %}
+
+                        {% if ipo.drhp_pdf %}
+                        <a href="{{ ipo.drhp_pdf.url }}" class="bg-red-500 text-white px-4 py-1 rounded text-xs" target="_blank" download>DRHP</a>
+                        {% else %}
+                        <button class="bg-red-500 text-white px-4 py-1 rounded text-xs opacity-50 cursor-not-allowed">DRHP</button>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- New Listed IPO -->
+        <section class="mb-12">
+            <div class="flex justify-between items-center mb-2">
+                <h2 class="text-2xl font-semibold">New Listed IPO</h2>
+                <a href="{% url 'listed-ipos' %}" class="bg-blue-500 hover:bg-blue-600 text-white py-1.5 px-4 rounded text-sm">View All</a>
+            </div>
+            <p class="text-sm text-gray-500 mb-6">Recently listed IPOs. Find their listing gains and returns here.</p>
+              <div class="flex gap-4 overflow-x-auto pb-4">
+                {% for ipo in listed_ipos %}
+                <div class="flex-shrink-0 bg-white rounded-lg shadow-md p-5 w-72">
+
+                    <div class="flex items-center gap-3 mb-4">
+                        <img src="{{ ipo.logo.url }}" alt="{{ ipo.company_name }} Logo" class="h-12 w-28 object-contain">
+                        <h3 class="text-lg font-semibold">{{ ipo.company_name }}</h3>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-y-2 text-sm text-gray-800">
+                        <div>Price Band: </div>
+                        <div class="font-semibold">{{ ipo.price_band|default:"Not Issued" }}</div>
+                        <div>Open: </div>
+                        <div class="font-semibold">{{ ipo.open_date|default:"Not Issued" }}</div>
+                        <div>Close: </div>
+                        <div class="font-semibold">{{ ipo.close_date|default:"Not Issued" }}</div>
+                        <div>Issue Size:</div>
+                        <div class="font-semibold">{{ ipo.issue_size|default:"Not Issued" }}</div>
+                        <div>Issue Type:</div>
+                        <div class="font-semibold">{{ ipo.issue_type|default:"Not Issued" }}</div>
+                        <div>Listing Date:</div>
+                        <div class="font-semibold">{{ ipo.listing_date|default:"Not Issued" }}</div>
+                    </div>
+
+                    <div class="flex gap-3 mt-4">
+                        {% if ipo.rhp_pdf %}
+                        <a href="{{ ipo.rhp_pdf.url }}" class="border border-blue-600 text-blue-600 px-4 py-1 rounded text-xs" target="_blank" download>RHP</a>
+                        {% else %}
+                        <button class="border border-blue-600 text-blue-600 px-4 py-1 rounded text-xs opacity-50 cursor-not-allowed">RHP</button>
+                        {% endif %}
+
+                        {% if ipo.drhp_pdf %}
+                        <a href="{{ ipo.drhp_pdf.url }}" class="bg-red-500 text-white px-4 py-1 rounded text-xs" target="_blank" download>DRHP</a>
+                        {% else %}
+                        <button class="bg-red-500 text-white px-4 py-1 rounded text-xs opacity-50 cursor-not-allowed">DRHP</button>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- IPO News & Analysis -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+            <div class="bg-white shadow rounded p-4">
+                <h3 class="font-semibold text-lg mb-2">IPO News</h3>
+                <p class="text-sm text-gray-500">Reliance Industries files DRHP with SEBI.</p>
+                <p class="text-sm text-gray-500">Citrus Tech Trading files DRHP with SEBI.</p>
+            </div>
+            <div class="bg-white shadow rounded p-4">
+                <h3 class="font-semibold text-lg mb-2">IPO Analysis</h3>
+                <p class="text-sm text-gray-500">Bluestock helps you analyze upcoming IPOs better.</p>
+                <p class="text-sm text-gray-500">Easier to invest wisely with Bluestock insights.</p>
+            </div>
+        </section>
+
+        <!--FAQs-->
+        <section class="mb-12">
+<h2 class="text-2xl font-semibold mb-6">Frequently Asked Questions</h2>
+<div class="space-y-3">
+<details class="bg-white p-4 rounded shadow cursor-pointer">
+<summary class="font-medium">What is an IPO?</summary>
+<p class="text-sm mt-2 text-gray-500">IPO is when a company issues shares to the public for the first time via a Demat account.</p>
+</details>
+
+ <details class="bg-white p-4 rounded shadow cursor-pointer">
+    <summary class="font-medium">How to invest in an IPO? </summary> 
+</details> 
+     <details class="bg-white p-4 rounded shadow cursor-pointer">
+    <summary class="font-medium">What is the benefit of an IPO? </summary> 
+</details> 
+<details class="bg-white p-4 rounded shadow cursor-pointer">
+<summary class="font-medium">What are the disadvantages of an IPO? </summary>
+</details>
+<details class="bg-white p-4 rounded shadow cursor-pointer">
+<summary class="font-medium">What is the differnce between book building issue and fixed price issue? </summary>
+</details>
+<details class="bg-white p-4 rounded shadow cursor-pointer">
+<summary class="font-medium">Is it mandatory to have a pan number to apply in an IPO? </summary>
+</details>
+<details class="bg-white p-4 rounded shadow cursor-pointer">
+<summary class="font-medium">Where do i get an IPO application form? </summary>
+</details>
+<details class="bg-white p-4 rounded shadow cursor-pointer">
+<summary class="font-medium">How one can apply in IPO's online? </summary>
+</details>
+<details class="bg-white p-4 rounded shadow cursor-pointer">
+<summary class="font-medium">How one can apply in IPO's offline?</summary>
+</details>
+<details class="bg-white p-4 rounded shadow cursor-pointer">
+<summary class="font-medium">Can a minor apply in a IPO?</summary>
+</details>
+<details class="bg-white p-4 rounded shadow cursor-pointer">
+<summary class="font-medium">What is the procedure to withdraw from an IPO?</summary>
+</details>
+<details class="bg-white p-4 rounded shadow cursor-pointer">
+<summary class="font-medium">How is IPO return calculated?</summary>
+</details>
+<details class="bg-white p-4 rounded shadow cursor-pointer">
+<summary class="font-medium">Can one apply for an IPO from a sweep in/out saving bank account?</summary>
+</details>
+<details class="bg-white p-4 rounded shadow cursor-pointer">
+<summary class="font-medium">What is the minimum end maximum investment one could do in HNI category?</summary>
+</details>
+<details class="bg-white p-4 rounded shadow cursor-pointer">
+<summary class="font-medium">How to apply more than one application in an IPO?</summary>
+</details>
+
+</div>
+</section>
+</main>
+</body>
+ </html>
+<footer class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-4 mt-8">
+    <div class="grid grid-cols-2 sm:grid-cols-5 gap-x-6 gap-y-4 w-full px-12 text-[11px] text-gray-600 font-normal">
+        <!-- Resources -->
+        <div>
+            <h3 class="text-[12px] font-semibold text-gray-900 mb-2">Resources</h3>
+            <ul class="space-y-1">
+                <li><a class="hover:underline" href="#">Trading View</a></li>
+                <li><a class="hover:underline" href="#">NSE Holidays</a></li>
+                <li><a class="hover:underline" href="#">e-Voting CDSL</a></li>
+                <li><a class="hover:underline" href="#">e-Voting NSDL</a></li>
+                <li><a class="hover:underline" href="#">Market Timings</a></li>
+            </ul>
+        </div>
+        <!-- Company -->
+        <div>
+            <h3 class="text-[12px] font-semibold text-gray-900 mb-2">Company</h3>
+            <ul class="space-y-1">
+                <li><a class="hover:underline" href="#">Careers</a></li>
+                <li><a class="hover:underline" href="#">Contact Us</a></li>
+                <li><a class="hover:underline" href="#">About US</a></li>
+                <li><a class="hover:underline" href="#">Community</a></li>
+                <li><a class="hover:underline" href="#">Blogs</a></li>
+            </ul>
+        </div>
+        <!-- Offerings -->
+        <div>
+            <h3 class="text-[12px] font-semibold text-gray-900 mb-2">Offerings</h3>
+            <ul class="space-y-1">
+                <li><a class="hover:underline" href="#">Compare Broker</a></li>
+                <li><a class="hover:underline" href="#">Fin Calculators</a></li>
+                <li><a class="hover:underline" href="#">IPO</a></li>
+                <li><a class="hover:underline" href="#">All Brokers</a></li>
+                <li><a class="hover:underline" href="#">Products</a></li>
+            </ul>
+        </div>
+        <!-- Links -->
+        <div>
+            <h3 class="text-[12px] font-semibold text-gray-900 mb-2">Links</h3>
+            <ul class="space-y-1">
+                <li><a class="hover:underline" href="#">Shark Investor</a></li>
+                <li><a class="hover:underline" href="#">Mutual Funds</a></li>
+                <li><a class="hover:underline" href="#">Sitemap</a></li>
+                <li><a class="hover:underline" href="#">Indian Indices</a></li>
+                <li><a class="hover:underline" href="#">Bug Bounty Program</a></li>
+            </ul>
+        </div>
+        <!-- Policy -->
+        <div>
+            <h3 class="text-[12px] font-semibold text-gray-900 mb-2">Policy</h3>
+            <ul class="space-y-1">
+                <li><a class="hover:underline" href="#">Terms & Conditions</a></li>
+                <li><a class="hover:underline" href="#">Privacy Policy</a></li>
+                <li><a class="hover:underline" href="#">Refund Policy</a></li>
+                <li><a class="hover:underline" href="#">Disclaimer</a></li>
+                <li><a class="hover:underline" href="#">Trust & Security</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="mt-10 w-full px-12 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-8 sm:gap-0">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
+            <div class="flex space-x-3 text-[#1D4ED8] text-[14px]">
+                <a aria-label="Twitter" class="hover:text-[#1A40DB]" href="#"><i class="fab fa-twitter"></i></a>
+                <a aria-label="Facebook" class="hover:text-[#1A40DB]" href="#"><i class="fab fa-facebook-f"></i></a>
+                <a aria-label="LinkedIn" class="hover:text-[#1A40DB]" href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a aria-label="Instagram" class="hover:text-[#1A40DB]" href="#"><i class="fab fa-instagram"></i></a>
+                <a aria-label="Telegram" class="hover:text-[#1A40DB]" href="#"><i class="fab fa-telegram-plane"></i></a>
+            </div>
+            <div class="flex flex-col text-[11px] text-gray-600 leading-[14px] max-w-[180px]">
+                <img src="/static/images/bluestock-logo.png" alt="Bluestock Logo" class="h-8">
+                <p class="mt-2">Bluestock Fintech<br/>Pune, Maharashtra</p>
+                <p class="mt-2">MSME Registration No:<br/>UDYAM-MH-01-V-0138001</p>
+                <img src="/static/images/startupindia-logo.png" alt="Startup India Logo" class="h-25">
+            </div>
+        </div>
+
+        <div class="text-[11px] text-gray-600 leading-[18px] max-w-[600px]">
+            <p class="mb-4">Investment in securities markets are subject to market risks, read all the related documents carefully before investing as prescribed by SEBI. Issued in the interest of the investors.</p>
+            <p class="mb-4">
+                The users can write to <a class="text-[#1D4ED8] hover:underline" href="mailto:hello@bluestock.in">hello@bluestock.in</a> for any app, website related queries. Also you can send IT / Tech related feedback to <a class="text-[#1D4ED8] hover:underline" href="mailto:cto@bluestock.in">cto@bluestock.in</a>
+            </p>
+            <p>
+                Disclaimer: We are not a SEBI registered research analyst company. We do not provide any kind of stock recommendations, buy/ sell stock tips, or investment and trading advice. All the stock scripts shown in the Bluestock app, website, all social media handles are for educational purposes only.
+                <br />Before making any investment in the financial market, it is advisable to consult with your financial advisor. Remember that stock markets are subject to market risks.
+            </p>
+        </div>
+    </div>
+
+    <div class="mt-10 border-t border-gray-300 pt-3 w-full px-12 flex flex-col sm:flex-row justify-between text-[10px] text-gray-600">
+        <div>Bluestock Fintech All Rights Reserved.</div>
+        <div class="mt-1 sm:mt-0">Made with <span class="text-red-500">❤</span> in Pune, Maharashtra</div>
+    </div>
+</footer>
