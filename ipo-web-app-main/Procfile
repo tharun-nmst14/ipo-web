@@ -1,0 +1,1 @@
+web: gunicorn ipo-web-app.wsgi:application
